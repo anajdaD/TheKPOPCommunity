@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="styles.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+        <style>
+            
+            body {
+                background-image: url("background1.png");
+                background-size: 1000px;
+            }
+            
+            .ipod {
+                width: 400px;
+                height: 400px;
+                background-color:#cffffc;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+                padding: 15px;
+                box-sizing: border-box;
+                border: 2px solid #9fd5e4;
+            }
+            .screen {
+                width: 100%;
+                height: 150px;
+                background-color: #4b7b73;
+                border-radius: 10px;
+                border: 4px solid #4d706a;
+                overflow: hidden;
+                display: block;
+                flex-shrink: 0;
+                text-align: center;
+                box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.35);
+                font-family: 'Press Start 2P', sans-serif;
+            }
+            .menu {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                color: #f2c1ff;
+            }
+            .menu li a {
+                display: block;
+                padding: 6px 10px;
+                text-decoration: none;
+                color: #f2c1ff;
+                background-color: #5d8c84;
+                font-size: 13px;
+                font-weight: bold;
+                border-bottom: 1.4px solid #4b7b73;
+            }
+            .menu li a:hover {
+                background-color: #f2c1ff;
+                color: white;
+            }
+            .controls {
+                width: 100%;
+                flex-grow: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .wheel {
+                width: 130px;
+                height: 130px;
+                background-color: #bcffc5;
+                border-radius: 50%;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+            }
+            .wheel a, .wheel button {
+                position: absolute;
+                font-size: 10px;
+                font-weight: bold;
+                color: #02be31;
+                text-decoration: none;
+                background: none;
+                padding: 0;
+                cursor: pointer;
+                transition: color 0.2s;
+            }
+            .wheel a:hover, .wheel button:hover {
+                color: #000000;
+            }
+            .wheel .menu { top: 10px; left: 50px}
+            .wheel .pre { left: 6px;}
+            .wheel .next { right: 6px;}
+            .wheel .play { bottom: 10px; font-size: 12px;}
+            .wheel .center {
+                width: 45px;
+                height: 45px;
+                background-color: #f0f0f0;
+                border-radius: 50%;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+                position: absolute;
+            }
+            .wheel .center:hover {
+                background-color: #e6e6e6;
+            }
+            
+            .side {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .stage {
+                min-height:auto;
+                display: flex;
+                place-items: center;
+                padding: 5px;
+                
+            }
+            .object { 
+                width: 380px;
+                height: auto;
+                font-family: "Trebuchet MS"; 
+                border: 2px solid #c2bcc3;
+                background-color:#fcf1ff;
+                color: #594444;
+                font-size:15px;
+                display:inline-block;
+                transition:transform .6s ease,filter .6s ease,opacity .6s ease;
+                transform-style:preserve-3d;
+                border-radius: 7px;
+                overflow: hidden;
+                box-sizing: border-box;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            }
+            
+            .object p {
+                padding: 5px 12px;
+                margin: 10px 0;
+                line-height: 1.2;
+            }
+            
+            @media(prefers-reduced-motion:reduce){
+                *,*::before,*::after{
+                    animation-duration:.04ms!important;
+                    transition-duration:.04ms!important;
+                }
+            }
+            .object:hover,.object:focus-visible {
+                transform:scale(1.2);
+            }
+            
+            .boxes {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+            
+            #lightstick {
+                background-color: #cffffc;
+                border-radius: 100px; 
+                border: 2px solid #9fd5e4;
+                box-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+                margin-right: 40px;
+                margin-left: 30px;
+                padding:15px;
+                display:inline-block;
+                transition:transform .1s ease,filter .1s ease,opacity .10s ease;
+                transform-style:preserve-3d; 
+            }
+            .light {
+                min-height:60vh;
+                display:grid;
+                place-items:center;
+                overflow:hidden;
+            }
+            @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+            .light{animation:move 10s ease-in-out infinite alternate;}
+            @keyframes move{to{transform:translateY(60px) rotate(2deg);}}
+            
+            #iroha {
+                color: #02be31;
+                background-color: #bcffc5;
+                font-family: "Courier New", sans-serif;
+                border-radius: 40px;
+                text-align: center;
+                padding: 1px;
+                width: 250px;
+            }
+            
+            .timeline {
+                display: flex;
+                font-family: "Press Start 2P", sans-serif;
+                font-size: 16px;
+                background-image: url("timeline.png");
+                background-size: 1000px;
+                padding: 5px;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                max-width: 900px;
+                margin: 40px auto;
+                border-radius: 15px;
+            }
+            
+            .timeline h2 {
+                color: #594444;
+            }
+            
+            .timeline h3 {
+                font-family: 'Press Start 2P', sans-serif;
+                font-size: 13px;
+                color: #594444;
+            }
+            
+            .year {
+                list-style: none;
+                position: relative;
+                padding-left: 20px;
+                width: 90%;
+                max-width: 650px;
+            }
+            
+            .timeline li {
+                position: relative;
+                border-left: 4px solid #cffffc;
+                padding: 7px 15px;
+            }
+            
+            .timeline li::before {
+                content: "";
+                position: absolute;
+                left: -14px;
+                top: 13px;
+                width: 15px;
+                height: 15px;
+                background-color: #cffffc;
+                border: 4px solid #ffffff;
+                border-radius: 50%;
+            }
+            
+            .timeline p {
+                margin-bottom: 1px;
+            }
+            
+            .second {
+                background-color: #cffffc;
+                padding: 30px;
+                margin: 0;
+                overflow: hidden;
+                
+            }
+            
+            .second p {
+                font-family: 'Courier New', san-serif;
+                margin-left: 100px;
+                margin-right: 100px;
+            }
+            
+            .third {
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                gap: 20px;
+                flex-wrap: wrap;
+                max-width: 1400px;
+                margin: 40px auto;
+                padding: 20px;
+            }
+            
+            .three {
+                width: 380px;
+                height: auto;
+                font-family: "Trebuchet MS"; 
+                border: 2px solid #c2bcc3;
+                background-color:#fcf1ff;
+                font-size:15px;
+                font-weight: 90;
+                display:inline-block;
+                transition:transform .6s ease,filter .6s ease, opacity .6s ease;
+                border-radius: 7px;
+                overflow: hidden;
+                box-sizing: border-box;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            }
+            
+            .three p {
+                padding: 5px 12px;
+                margin: 10px 0;
+                line-height: 1.2;
+                font-family: "Trebuchet MS";
+            }
+            
+            .illit {
+                display: grid;
+                justify-items: center;
+                align-content: start;
+                position: relative;
+                overflow: hidden;
+                width: 100%;
+                margin: 15px 0;
+                padding-top: 0;
+            }
+            
+            @media(prefers-reduced-motion:reduce) {
+                *,*::before,*::after {
+                    animation-duration:.01ms!important;
+                    transition-duration.01ms!important;
+                }}
+            .photo:hover,.photo:focus-visible{transform:translateY(-3px);}
+            
+            .photo {
+                grid-row: 1;
+                position: relative;
+                z-index: 2;
+                padding: 0;
+                display: inline-block;
+                transition: transform .6s ease;
+            }
+            
+            .photo img {
+                display: block;
+                width: 300px;
+                height: 200px;
+                object-fit: cover;
+            }
+            
+            #illit {
+                color: #02be31;
+                background-color: #bcffc5;
+                font-size: 15px;
+                font-family: "Courier New", sans-serif;
+                border-radius: 10px;
+                text-align: center;
+                padding: 9px;
+                grid-row: 2;
+                position: relative;
+                z-index: 1;
+                width: 300px;
+                box-sizing: border-box;
+                transform: translateY(-100%);
+                transition: transform .6s ease;
+            }
+            
+            .illit:hover #illit, .illit:focus-within #illit {
+                transform: translateY(0);
+            }
+            
+            .header {
+                font-family: 'Press Start 2P', sans-serif;
+                background-color: #d0c1ff;
+                font-size: 12px;
+                color: white;
+                padding: 5px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-weight: bold;
+            }
+            
+            .button {
+                background-color: #ffffff;
+                border: 2px outset #c0acfd;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            
+            hr {
+                border: 2px dotted #594444;
+                padding: 1px;
+            }
+            
+        </style>
+        
+        <title>The K-Pop Community</title>
+    </head>
+    <body>
+        
+    <header></header>    
+        
+    <div class=side>    
+    <div class=ipod>
+        <div class=screen>
+        <ul class=menu>
+            <li><h2>Beyond K-POP</h2></li>
+            <li><a href="page1.html"> Overview </a></li>
+            <li><a href="page2.html"> Visual Style </a></li>
+            <li><a href="page3.html"> Impact </a></li>
+        </ul>   
+    </div>
+        
+    <audio id=audio src="notcute.mp3"></audio>  
+    
+    <div class=controls>
+        <div class=wheel>
+            <a href="#" class=menu> RESET</a>
+            <a href="#" class=pre> PREV</a>
+            <a href="#" class=next> NEXT</a>
+            <a href="#" class=play onclick=togglePlay()>▶</a> 
+             <a href="#" class=center></a>      
+    </div>
+    </div>     
+    </div> 
+    <figure>    
+    <img src="iroha.png" alt="iroha" width="225" height="400"> 
+    <figcaption id=iroha>Iroha of ILLIT modeling for SuperDry</figcaption>    
+    </figure>    
+    </div>
+        
+    <div class="boxes">
+    <div class="stage">
+    <div class="object">
+    <div class="header">    
+    <span>More than Music</span>
+    <button class="button">X</button>
+    </div>    
+    <p>K-pop is thought to be a genre of music combining Korean artists and music with pop sounds, but it is more than just that. It is a worldwide culture that brings many fans together through the creativity of music, dance, and fashion.</p>
+    <hr>    
+    <p>This has created communities of people who can connect with the artists they support and other fans regarding the language they speak or culture. Many think of k-pop as something they are a part of rather than just music they listen to.</p>
+    </div>    
+    </div>
+        
+    <div class="light">
+    <img id="lightstick" src="lightstick1.png" alt="illit lightstick" width="170" height="300">  
+    </div>   
+        
+    <div class="stage">
+    <div class="object"> 
+    <div class="header">    
+    <span>Joining the Fandom</span>
+    <button class="button">X</button>
+    </div>    
+    <p>To get into k-pop is really simple. It starts with seeing one video that might catch your interest like a trend an idol might be doing. Then it goes into who that might be, what group that idol is a part of, and so on. You can start to listen to that group's music and before you know it you’ve started listening and stanning other groups as well. It becomes this domino effect because k-pop is tied to each other.</p> 
+    </div>   
+    </div>    
+    </div>    
+    
+    <div class="second">    
+    <p>K-pop has been around since the 1990s. Seo Taiji and Boys were the first true modern K-pop group. They debuted in 1992 with blending classic Korean music with American hip-hop, rock, and techno. They started this for something different than what they are used to, something new. Still using Korean lyrics though, they also had choreography for the song as well. As the years went on, more groups and solo artists expanded this genre with new concepts and sounds. With social media platforms and music streaming services, their audience reached more globally beyond South Korea.</p> 
+    </div> 
+        
+    <section class="timeline">
+    <h2>TIMELINE OF K-POP</h2>
+    <ul class="year">
+            <li>
+            <h3>1992</h3>
+            <p>Seo Taiji and Boys debut and help shape K-pop in the modern setting.</p>
+            </li>
+        
+            <li>
+            <h3>2000s</h3>
+            <p>Idol groups grow in popularity forming many iconic groups.</p>
+            </li>
+        
+            <li>
+            <h3>2010s</h3>
+            <p>Gains a much larger international audience with groups fanbases stretching internationally.</p>
+            </li>
+        
+            <li>
+            <h3>2020s</h3>
+            <p>Proceeds to become a worldwide music and fashion phenomenon.</p>
+            </li>
+    </ul>
+    </section> 
+        
+    <div class="third">
+    <div class="three">
+    <div class="header">    
+    <span>Weverse</span>
+    <button class="button">X</button>
+    </div>      
+    <figure class="illit">
+    <div class="photo">    
+    <img src="illit.png" alt="iroha" width="300" height="200">
+    </div>    
+    <figcaption id=illit>ILLIT posting on Weverse, a social media app where many groups and idols interact with fans (even some international celeberties have accounts).</figcaption>    
+    </figure>  
+    </div>    
+        
+    <div class="three">  
+    <div class="header">    
+    <span>Global Audience</span>
+    <button class="button">X</button>
+    </div>      
+    <p>Many people stan a variety of groups because there are collabs and music bank shows that many groups go to which will make them have new audiences noticing them for the first time. Some famous groups known globally by many are BTS, BLACKPINK, Stray Kids, and TWICE. These top four have been the first ones that really reached those audiences outside of Korea and made it more recognizable.</p>    
+    </div>
+    <div class="three">  
+    <div class="header">    
+    <span>New Changes</span>
+    <button class="button">X</button>
+    </div>      
+    <p>When looking back at how k-pop was before and now, there has been a huge change. It started with some boy groups with western art inspiration. Males breaking the stereotype with music. Before they were inspired by more R&B and groups like NSYNC, Backstreet Boys, and NKOTB. Now it has become a variety of different concepts, from soft dreamy to powerful. Each group has its own style and own way of making music.</p>    
+    </div>   
+    </div>
+        
+    <footer>
+    <p>Page style based on ILLIT aesthetic</p>   
+    <p>Created in 2026</p>
+    </footer>    
+        
+    <script src="script.js"></script>    
+    </body>
+</html>
